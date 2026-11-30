@@ -122,6 +122,10 @@ const genInlineTypeImportTests: Array<{
     input: ["@nuxt/utils", ""],
     code: 'typeof import("@nuxt/utils")[""]',
   },
+  {
+    input: ["@nuxt/utils", "1"],
+    code: 'typeof import("@nuxt/utils")["1"]',
+  },
 ];
 
 describe("genInlineTypeImport", () => {

@@ -129,9 +129,9 @@ export function genDynamicTypeImport(
   const optionsString = _genDynamicImportAttributes(options);
   let nameString = "";
   if (name !== undefined) {
-    nameString = VALID_IDENTIFIER_RE.test(name)
-      ? `.${name}`
-      : `[${genString(name)}]`;
+    // The shared pattern allows bare digits for object keys.
+    const useDotNotation = VALID_IDENTIFIER_RE.test(name) && !/^\d/.test(name);
+    nameString = useDotNotation ? `.${name}` : `[${genString(name)}]`;
   }
   return `typeof import(${genString(
     specifier,
