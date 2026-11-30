@@ -1,5 +1,5 @@
 import { _genStatement } from "./_utils";
-import { ESMCodeGenOptions, ESMImport, genDynamicImport } from "./esm";
+import { ESMCodeGenOptions, ESMImport, genDynamicTypeImport } from "./esm";
 import { genString } from "./string";
 import { genObjectKey, wrapInDelimiters } from "./utils";
 
@@ -34,10 +34,7 @@ export function genInlineTypeImport(
   name = "default",
   options: ESMCodeGenOptions = {},
 ) {
-  return `typeof ${genDynamicImport(specifier, {
-    ...options,
-    wrapper: false,
-  })}.${name}`;
+  return genDynamicTypeImport(specifier, name, options);
 }
 
 /**
