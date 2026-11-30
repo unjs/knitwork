@@ -128,7 +128,7 @@ export function genDynamicTypeImport(
   const commentString = options.comment ? ` /* ${options.comment} */` : "";
   const optionsString = _genDynamicImportAttributes(options);
   let nameString = "";
-  if (name) {
+  if (name !== undefined) {
     nameString = VALID_IDENTIFIER_RE.test(name)
       ? `.${name}`
       : `[${genString(name)}]`;

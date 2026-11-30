@@ -123,6 +123,10 @@ const genDynamicTypeImportTests = [
     code: 'typeof import("pkg")["foo-bar"]',
   },
   {
+    name: "",
+    code: 'typeof import("pkg")[""]',
+  },
+  {
     name: "foo",
     opts: { comment: 'webpackChunkName: "chunks/dynamic"' },
     code: 'typeof import("pkg" /* webpackChunkName: "chunks/dynamic" */).foo',
