@@ -110,6 +110,17 @@ genExport("pkg", { name: "*", as: "bar" });
 // ~> `export * as bar from "pkg";`
 ```
 
+### `genExportDefault(value)`
+
+Generate an ESM `export default` statement.
+
+**Example:**
+
+```js
+genExportDefault("foo");
+// ~> `export default foo;`
+```
+
 ### `genTypeImport(specifier, imports, options)`
 
 Generate an ESM `import type` statement.

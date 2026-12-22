@@ -2,6 +2,7 @@ import { expect, describe, it } from "vitest";
 import {
   genImport,
   genExport,
+  genExportDefault,
   genDynamicImport,
   genSafeVariableName,
   genDynamicTypeImport,
@@ -80,6 +81,12 @@ describe("genExport", () => {
   }
 });
 
+describe("genExportDefault", () => {
+  it("generates an export default statement", () => {
+    expect(genExportDefault("foo")).to.equal("export default foo;");
+    expect(genExportDefault("{ a, b }")).to.equal("export default { a, b };");
+  });
+});
 const genDynamicImportTests = [
   { code: '() => import("pkg")' },
   { opts: { wrapper: false }, code: 'import("pkg")' },

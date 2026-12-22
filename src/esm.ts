@@ -95,6 +95,15 @@ export function genExport(
 }
 
 /**
+ * Generate an ESM `export default` statement.
+ *
+ * @group ESM
+ */
+export function genExportDefault(value: string) {
+  return `export default ${value};`;
+}
+
+/**
  * Generate an ESM dynamic `import()` statement.
  *
  * @group ESM
