@@ -85,7 +85,7 @@ const genDynamicImportTests = [
   { opts: { wrapper: false }, code: 'import("pkg")' },
   {
     opts: { interopDefault: true },
-    code: '() => import("pkg").then(m => m.default || m)',
+    code: '() => import("pkg").then(m => "default" in m ? m.default : m)',
   },
   {
     opts: { comment: 'webpackChunkName: "chunks/dynamic"' },
