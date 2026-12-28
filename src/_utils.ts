@@ -13,7 +13,9 @@ export function _genStatement(
 ) {
   const specifierString = genString(specifier, options);
   if (!names) {
-    return `${type} ${specifierString};`;
+    const attributes =
+      type === "import" ? _genImportAttributes(type, options) : "";
+    return `${type} ${specifierString}${attributes};`;
   }
 
   const nameArray = Array.isArray(names);
