@@ -13,6 +13,16 @@ const genImportTests = [
     names: undefined,
     code: 'import "pkg";',
   },
+  {
+    names: undefined,
+    code: 'import "pkg" with { type: "json" };',
+    options: { attributes: { type: "json" } },
+  },
+  {
+    names: undefined,
+    code: 'import "pkg" assert { type: "json" };',
+    options: { assert: { type: "json" } },
+  },
   { names: "foo", code: 'import foo from "pkg";' },
   { names: ["foo"], code: 'import { foo } from "pkg";' },
   {
