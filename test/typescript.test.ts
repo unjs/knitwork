@@ -54,6 +54,25 @@ const genAugmentationTests: Array<{
   input: Parameters<typeof genAugmentation>;
   code: string;
 }> = [
+  { input: ["global"], code: 'declare module "global" {}' },
+  { input: [{ global: true }], code: "declare global {}" },
+  {
+    input: [{ global: true }, { Window: { "appName?": "string" } }],
+    code: `declare global {
+  interface Window {
+    appName?: string
+  }
+}`,
+  },
+  { input: [{ namespace: "App" }], code: "declare namespace App {}" },
+  {
+    input: [{ namespace: "App" }, { Config: { port: "number" } }],
+    code: `declare namespace App {
+  interface Config {
+    port: number
+  }
+}`,
+  },
   { input: ["@nuxt/utils"], code: 'declare module "@nuxt/utils" {}' },
   {
     input: ["@nuxt/utils", { MyInterface: {} }],

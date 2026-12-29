@@ -6,6 +6,10 @@ import { genObjectKey, wrapInDelimiters } from "./utils";
 export type TypeObject = {
   [key: string]: string | TypeObject;
 };
+export type AugmentationSpecifier =
+  | string
+  | { global: true }
+  | { namespace: string };
 export interface GenInterfaceOptions {
   extends?: string | string[];
   export?: boolean;
@@ -93,18 +97,32 @@ export function genInterface(
 }
 
 /**
- * Generate typescript `declare module` augmentation.
+ * Generate typescript `declare module`, `declare global`, or `declare namespace` augmentation.
+ * A string specifier generates a quoted module declaration.
+ *
+ * @example
+ * genAugmentation({ global: true }, { Window: { appName: "string" } })
+ * @example
+ * genAugmentation({ namespace: "App" }, { Config: { port: "number" } })
  *
  * @group Typescript
  */
 export function genAugmentation(
-  specifier: string,
+  specifier: AugmentationSpecifier,
   interfaces?: Record<
     string,
     TypeObject | [TypeObject, Omit<GenInterfaceOptions, "export">]
   >,
 ): string {
-  return `declare module ${genString(specifier)} ${wrapInDelimiters(
+  let declaration: string;
+  if (typeof specifier === "string") {
+    declaration = `declare module ${genString(specifier)}`;
+  } else if ("namespace" in specifier) {
+    declaration = `declare namespace ${specifier.namespace}`;
+  } else {
+    declaration = "declare global";
+  }
+  return `${declaration} ${wrapInDelimiters(
     Object.entries(interfaces || {}).map(
       ([key, entry]) =>
         "  " +
