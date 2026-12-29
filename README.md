@@ -179,7 +179,19 @@ Generate a string with double or single quotes and handle escapes.
 
 ### `genAugmentation(specifier)`
 
-Generate typescript `declare module` augmentation.
+Generate typescript `declare module`, `declare global`, or `declare namespace` augmentation. A string specifier generates a quoted module declaration.
+
+**Example:**
+
+```ts
+genAugmentation({ global: true }, { Window: { appName: "string" } })
+```
+
+**Example:**
+
+```ts
+genAugmentation({ namespace: "App" }, { Config: { port: "number" } })
+```
 
 ### `genInlineTypeImport(specifier, name, options)`
 
