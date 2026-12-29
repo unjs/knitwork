@@ -13,7 +13,7 @@ export function _genStatement(
 ) {
   const specifierString = genString(specifier, options);
   if (!names) {
-    return `${type} ${specifierString};`;
+    return `${type} ${specifierString}${_genImportAttributes(type, options)};`;
   }
 
   const nameArray = Array.isArray(names);
