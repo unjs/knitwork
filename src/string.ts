@@ -10,7 +10,12 @@ export function genString(input: string, options: CodegenOptions = {}) {
   if (!options.singleQuotes) {
     return str;
   }
-  return `'${escapeString(str).slice(1, -1)}'`;
+  return `'${str
+    .slice(1, -1)
+    .replace(/\\"/g, '"')
+    .replace(/'/g, "\\'")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029")}'`;
 }
 
 // https://github.com/rollup/rollup/blob/master/src/utils/escapeId.ts

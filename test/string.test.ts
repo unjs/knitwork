@@ -4,9 +4,9 @@ import { genTestTitle } from "./_utils";
 
 const genStringTests = [
   [`foo`, `"foo"`, `'foo'`],
-  [`foo\nbar`, `"foo\\nbar"`, `'foo\\\\nbar'`],
+  [`foo\nbar`, `"foo\\nbar"`, `'foo\\nbar'`],
   [`foo'bar`, `"foo'bar"`, `'foo\\'bar'`],
-  [`foo"bar`, `"foo\\"bar"`, `'foo\\\\"bar'`],
+  [`foo"bar`, `"foo\\"bar"`, `'foo"bar'`],
 ];
 
 describe("genString", () => {
