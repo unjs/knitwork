@@ -10,7 +10,38 @@ export function genString(input: string, options: CodegenOptions = {}) {
   if (!options.singleQuotes) {
     return str;
   }
-  return `'${escapeString(str).slice(1, -1)}'`;
+  // Re-quote the JSON string: keep its escapes as-is (they are valid in a
+  // single-quoted literal too), unescape double quotes, and escape single
+  // quotes. Escaping the whole JSON text again would double-escape values.
+  const inner = str.slice(1, -1);
+  let result = "'";
+  for (let i = 0; i < inner.length; i++) {
+    const char = inner[i];
+    switch (char) {
+      case "\\": {
+        const next = inner[i + 1];
+        result += next === '"' ? '"' : char + next;
+        i++;
+        break;
+      }
+      case "'": {
+        result += "\\'";
+        break;
+      }
+      case "\u2028": {
+        result += "\\u2028";
+        break;
+      }
+      case "\u2029": {
+        result += "\\u2029";
+        break;
+      }
+      default: {
+        result += char;
+      }
+    }
+  }
+  return result + "'";
 }
 
 // https://github.com/rollup/rollup/blob/master/src/utils/escapeId.ts
